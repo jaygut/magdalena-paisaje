@@ -13,10 +13,14 @@ are maintained separately; these maintenance tools do not recompute evidence.
 - `tools/experience-lock.json` records the accepted experience. Never refresh it
   merely to silence a failure. An intentional new edition needs review and
   appropriate scientific, spatial and browser acceptance first.
-- Use the installed `graph-of-life-brand` skill for branded artifacts. Resolve
-  visual values from its canonical `assets/tokens.json`; the local CSS token
-  layer is `assets/tokens.css`. Run the skill's brandlint with exit 0 before
-  delivering visual changes.
+- Use the installed `graph-of-life-brand` skill and its current canonical
+  `assets/tokens.json` for new branded artifacts. New collateral uses the default
+  editorial profile and must pass brandlint with exit 0.
+- The approved November 26 experience retains its historical 1.0 identity and
+  `assets/tokens.css` snapshot. Use `--profile legacy-1.0` only to inspect that
+  historical edition. Do not apply the legacy profile to new collateral or
+  automatically restyle the approved site when the skill changes. A redesign
+  requires explicit visual authorization and renewed acceptance.
 
 ## Validate and package
 

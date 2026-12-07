@@ -55,15 +55,18 @@ Una modificación de presentación requiere comparar texto, estructura, orden, c
 
 ## Marca y aceptación visual
 
-Use el skill `graph-of-life-brand` y su `assets/tokens.json` como fuente canónica. La copia CSS publicada está en `assets/tokens.css`. No improvise colores, fuentes o espaciados. En el entorno con el skill instalado, el gate usado en la edición visual es:
+La edición aprobada del 26 de noviembre conserva la identidad histórica 1.0 y su copia de tokens en `assets/tokens.css`. El skill `graph-of-life-brand` evolucionó a 2.1.0 el 30 de noviembre y su gate usa por defecto el perfil editorial 2.0. Para inspeccionar esta edición histórica sin modificarla, use expresamente el perfil archivado:
 
 ```bash
 python3 "$HOME/.codex/skills/graph-of-life-brand/assets/brandlint.py" \
+  --profile legacy-1.0 \
   index.html creditos-capas.html audiencias/*.html \
   refinamiento.css lectura.js abierta/corredor.js banco/cano.js
 ```
 
-Debe devolver salida 0 antes de entregar cambios visuales. El skill y su ubicación no son una dependencia para servir el sitio; tampoco se distribuyen como parte del ZIP. La integración continua valida estructura y empaquetado, y no sustituye este gate de marca.
+Esta inspección histórica debe devolver salida 0. Para nuevos materiales de Graph of Life, use el perfil editorial por defecto, el skill vigente y sus tokens canónicos; no improvise colores, fuentes o espaciados. El perfil `legacy-1.0` no habilita nuevos materiales con la identidad archivada. Una adaptación visual del sitio a la identidad actual requiere autorización expresa y una nueva aceptación; una actualización del skill no debe alterar automáticamente la experiencia aprobada.
+
+El skill y su ubicación no son una dependencia para servir el sitio; tampoco se distribuyen como parte del ZIP. La integración continua valida estructura y empaquetado, y no sustituye el gate de marca correspondiente a la edición revisada.
 
 En navegador, recorra las diez secciones y las fichas afectadas. Compruebe escritorio, tablet y móvil, incluida una anchura de 320 px. Revise foco y activación por teclado, lectura de celdas, todos los estados afectados, atribuciones visibles, separación de etiquetas y ausencia de desbordamiento. Compruebe movimiento reducido con preferencia nativa cuando esté disponible; si usa una simulación, registre el método y su límite. Ningún harness de prueba se incluye en el sitio.
 
